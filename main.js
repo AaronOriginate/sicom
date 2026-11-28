@@ -2,6 +2,42 @@
    SICOM POC — Shared JavaScript
    ═══════════════════════════════════════════════════════════ */
 
+// ═══ THEME TOGGLE ═══
+(function () {
+  const STORAGE_KEY = 'sicom-theme';
+  const root = document.documentElement;
+
+  function currentTheme() {
+    return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+
+  function applyTheme(theme) {
+    if (theme === 'light') root.setAttribute('data-theme', 'light');
+    else root.removeAttribute('data-theme');
+    try { localStorage.setItem(STORAGE_KEY, theme); } catch (e) {}
+  }
+
+  function toggle() {
+    applyTheme(currentTheme() === 'light' ? 'dark' : 'light');
+  }
+
+  ['themeToggle', 'themeToggleMobile'].forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn) btn.addEventListener('click', toggle);
+  });
+
+  // Respond to OS-level changes only when user hasn't made an explicit choice
+  const mq = window.matchMedia('(prefers-color-scheme: light)');
+  if (mq && mq.addEventListener) {
+    mq.addEventListener('change', e => {
+      try {
+        if (localStorage.getItem(STORAGE_KEY)) return;
+      } catch (err) {}
+      applyTheme(e.matches ? 'light' : 'dark');
+    });
+  }
+})();
+
 // ═══ SCROLL REVEAL ═══
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {

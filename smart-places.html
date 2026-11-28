@@ -6,6 +6,9 @@
 <title>SICOM | Smart Places — WiredScore Certified Smart Building Infrastructure</title>
 <meta name="description" content="SICOM delivers smart building infrastructure for property developers and owners. WiredScore and SmartScore certification, IoT-ready networks, managed connectivity — up to 20% rental premiums and 40% energy savings.">
 <link rel="stylesheet" href="styles.css">
+<script>
+(function(){try{var s=localStorage.getItem('sicom-theme');var m=window.matchMedia('(prefers-color-scheme: light)').matches;var t=s||(m?'light':'dark');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
+</script>
 </head>
 <body>
 
@@ -22,6 +25,10 @@
       <li><a href="education.html">Education</a></li>
       <li><a href="smart-places.html">Smart Places</a></li>
       <li><a href="contact.html" class="nav-cta">Free Survey</a></li>
+      <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button></li>
     </ul>
     <button class="hamburger" id="hamburger" aria-label="Toggle menu">
       <span></span><span></span><span></span>
@@ -35,6 +42,10 @@
   <a href="education.html">Education</a>
   <a href="smart-places.html">Smart Places</a>
   <a href="contact.html">Free Survey</a>
+  <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle light/dark theme" title="Toggle theme">
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  </button>
 </div>
 <div class="cursor-glow" id="cursorGlow"></div>
 

@@ -6,6 +6,9 @@
 <title>SICOM | Dark Fibre Infrastructure Specialists — Bristol</title>
 <meta name="description" content="SICOM designs, installs and supports dark fibre networks that give you the lowest total cost of ownership. Free desktop survey for UK data centres, education and smart buildings.">
 <link rel="stylesheet" href="styles.css">
+<script>
+(function(){try{var s=localStorage.getItem('sicom-theme');var m=window.matchMedia('(prefers-color-scheme: light)').matches;var t=s||(m?'light':'dark');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
+</script>
 </head>
 <body>
 
@@ -22,6 +25,10 @@
       <li><a href="education.html">Education</a></li>
       <li><a href="smart-places.html">Smart Places</a></li>
       <li><a href="contact.html" class="nav-cta">Free Survey</a></li>
+      <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button></li>
     </ul>
     <button class="hamburger" id="hamburger" aria-label="Toggle menu">
       <span></span><span></span><span></span>
@@ -35,13 +42,17 @@
   <a href="education.html">Education</a>
   <a href="smart-places.html">Smart Places</a>
   <a href="contact.html">Free Survey</a>
+  <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle light/dark theme" title="Toggle theme">
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  </button>
 </div>
 <div class="cursor-glow" id="cursorGlow"></div>
 
 <!-- ═══ HERO ═══ -->
 <section class="hero">
   <div class="hero-bg">
-    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1920&q=80" alt="" loading="eager">
+    <img src="https://images.unsplash.com/photo-1594915440248-1e419eba6611?w=1920&q=80" alt="" loading="eager">
     <div class="hero-grid"></div>
   </div>
   <div class="hero-fibres">
@@ -133,7 +144,7 @@
         </div>
       </div>
       <div class="two-col-image reveal reveal-d3">
-        <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&q=80" alt="Fibre optic cable installation" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1594915440248-1e419eba6611?w=800&q=80" alt="Fibre optic patch panel with LC connectors and single-mode patch leads" loading="lazy">
       </div>
     </div>
   </div>
@@ -216,7 +227,7 @@
 
     <div class="sectors-grid">
       <a href="data-centres.html" class="sector-card reveal reveal-d1">
-        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=80" alt="Data centre with server racks" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1594915440248-1e419eba6611?w=600&q=80" alt="Fibre optic patch panel with LC connectors and single-mode patch leads" loading="lazy">
         <div class="sector-overlay">
           <h3>Data Centres</h3>
           <p>High-density interconnects, cross-connects and backbone links designed for five-nines reliability.</p>
@@ -278,7 +289,7 @@
     <!-- Case Study -->
     <div class="case-study reveal reveal-d2">
       <div class="case-study-image">
-        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80" alt="Data centre fibre installation" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1594915440248-1e419eba6611?w=1200&q=80" alt="Data centre fibre installation" loading="lazy">
       </div>
       <div class="case-study-body">
         <div class="case-study-tag">Case Study — Data Centre</div>

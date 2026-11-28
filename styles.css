@@ -48,7 +48,73 @@
   --section-pad: clamp(80px, 10vw, 140px);
   --container-max: 1200px;
   --container-narrow: 800px;
+
+  /* Theme-aware surface tokens (default = dark) */
+  --surface-base: var(--bg-deep);
+  --surface-primary: var(--bg-primary);
+  --surface-elevated: var(--bg-elevated);
+  --surface-card: var(--bg-card);
+  --surface-card-hover: var(--bg-card-hover);
+  --surface-nav: rgba(12, 16, 23, 0.92);
+  --surface-mobile-menu: rgba(12, 16, 23, 0.98);
+  --on-surface: var(--text-primary);
+  --on-surface-secondary: var(--text-secondary);
+  --on-surface-muted: var(--text-muted);
+  --border-neutral: var(--border);
+  --on-accent: var(--bg-deep);
+  --hero-img-opacity: 0.12;
+  --hero-img-filter: saturate(0.2) brightness(0.8);
+  --sector-img-filter: saturate(0.5) brightness(0.45);
+  --sector-img-filter-hover: saturate(0.7) brightness(0.55);
+  --case-img-filter: saturate(0.6) brightness(0.6);
+  --image-break-filter: saturate(0.3) brightness(0.35);
+  --team-img-filter: saturate(0.7);
+  --hero-overlay: linear-gradient(180deg, rgba(12,16,23,0.3) 0%, var(--bg-deep) 100%);
+  --sector-overlay-grad: linear-gradient(0deg, rgba(12, 16, 23, 0.95) 0%, rgba(12, 16, 23, 0.2) 50%, transparent 100%);
+  --image-break-grad: linear-gradient(180deg, var(--bg-deep) 0%, transparent 30%, transparent 70%, var(--bg-deep) 100%);
+  --logo-opacity: 0.5;
+  --logo-invert: 0;
+  --client-logo-bg: rgba(255, 255, 255, 0.02);
+  --btn-ghost-border: rgba(255, 255, 255, 0.12);
+  --hamburger-color: var(--text-primary);
 }
+
+/* Light theme overrides */
+[data-theme="light"] {
+  --surface-base: #f4f7f6;
+  --surface-primary: #ffffff;
+  --surface-elevated: #eef2f1;
+  --surface-card: #ffffff;
+  --surface-card-hover: #f7faf9;
+  --surface-nav: rgba(244, 247, 246, 0.92);
+  --surface-mobile-menu: rgba(244, 247, 246, 0.98);
+  --on-surface: #0e1319;
+  --on-surface-secondary: #3e4d60;
+  --on-surface-muted: #6b7889;
+  --border-neutral: rgba(14, 19, 25, 0.08);
+  --border-warm: rgba(28, 200, 176, 0.25);
+  --border-hover: rgba(28, 200, 176, 0.45);
+  --amber-glow: rgba(28, 200, 176, 0.18);
+  --amber-glow-strong: rgba(28, 200, 176, 0.35);
+  --on-accent: #ffffff;
+  --hero-img-opacity: 0.22;
+  --hero-img-filter: saturate(0.55) brightness(1.05);
+  --sector-img-filter: saturate(0.85) brightness(0.9);
+  --sector-img-filter-hover: saturate(1) brightness(1);
+  --case-img-filter: saturate(0.9) brightness(0.95);
+  --image-break-filter: saturate(0.7) brightness(0.9);
+  --team-img-filter: saturate(1);
+  --hero-overlay: linear-gradient(180deg, rgba(244,247,246,0.1) 0%, var(--surface-base) 100%);
+  --sector-overlay-grad: linear-gradient(0deg, rgba(14, 19, 25, 0.85) 0%, rgba(14, 19, 25, 0.15) 55%, transparent 100%);
+  --image-break-grad: linear-gradient(180deg, var(--surface-base) 0%, transparent 30%, transparent 70%, var(--surface-base) 100%);
+  --logo-opacity: 0.85;
+  --logo-invert: 1;
+  --client-logo-bg: rgba(14, 19, 25, 0.02);
+  --btn-ghost-border: rgba(14, 19, 25, 0.16);
+  --hamburger-color: var(--on-surface);
+}
+
+[data-theme="light"] body { background: var(--surface-base); color: var(--on-surface); }
 
 html {
   scroll-behavior: smooth;
@@ -59,10 +125,11 @@ html {
 
 body {
   font-family: var(--font-body);
-  background: var(--bg-deep);
-  color: var(--text-primary);
+  background: var(--surface-base);
+  color: var(--on-surface);
   line-height: 1.65;
   overflow-x: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 img { display: block; max-width: 100%; }
@@ -107,10 +174,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   border-bottom: 1px solid transparent;
 }
 .nav.scrolled {
-  background: rgba(12, 16, 23, 0.92);
+  background: var(--surface-nav);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border-bottom-color: var(--border);
+  border-bottom-color: var(--border-neutral);
 }
 .nav-inner {
   max-width: var(--container-max);
@@ -143,7 +210,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   list-style: none;
 }
 .nav-links a {
-  color: var(--text-secondary);
+  color: var(--on-surface-secondary);
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -151,10 +218,49 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   position: relative;
 }
 .nav-links a:hover,
-.nav-links a.active { color: var(--text-primary); }
+.nav-links a.active { color: var(--on-surface); }
 .nav-links a.nav-cta,
 .nav-links a.nav-cta:hover,
 .nav-links a.nav-cta:active { color: #0a0f14 !important; }
+
+/* Theme toggle */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-right: 4px;
+  background: transparent;
+  color: var(--on-surface-secondary);
+  border: 1px solid var(--border-neutral);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.theme-toggle:hover {
+  color: var(--amber);
+  border-color: var(--border-hover);
+  background: var(--amber-glow);
+  transform: translateY(-1px);
+}
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+.mobile-menu .theme-toggle {
+  align-self: flex-start;
+  margin-top: 16px;
+}
 .nav-links a.active::after {
   content: '';
   position: absolute;
@@ -171,7 +277,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   gap: 8px;
   padding: 10px 22px;
   background: var(--amber);
-  color: var(--bg-deep);
+  color: var(--bg-deep) !important;
   font-size: 0.8125rem;
   font-weight: 600;
   border-radius: 6px;
@@ -194,7 +300,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   display: block;
   width: 24px;
   height: 2px;
-  background: var(--text-primary);
+  background: var(--hamburger-color);
   border-radius: 1px;
   transition: transform 0.3s, opacity 0.3s;
 }
@@ -207,7 +313,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   display: none;
   position: fixed;
   top: 72px; left: 0; right: 0; bottom: 0;
-  background: rgba(12, 16, 23, 0.98);
+  background: var(--surface-mobile-menu);
   backdrop-filter: blur(24px);
   z-index: 999;
   padding: 40px 24px;
@@ -216,11 +322,11 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .mobile-menu.open { display: flex; }
 .mobile-menu a {
-  color: var(--text-primary);
+  color: var(--on-surface);
   font-family: var(--font-display);
   font-size: 1.75rem;
   padding: 16px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-neutral);
   transition: color 0.2s;
 }
 .mobile-menu a:hover { color: var(--amber); }
@@ -237,7 +343,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   gap: 8px;
   padding: 15px 32px;
   background: var(--amber);
-  color: var(--bg-deep);
+  color: #0a0f14;
   font-family: var(--font-body);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -259,8 +365,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   gap: 8px;
   padding: 14px 28px;
   background: transparent;
-  color: var(--text-secondary);
-  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--on-surface-secondary);
+  border: 1px solid var(--btn-ghost-border);
   font-family: var(--font-body);
   font-size: 0.9375rem;
   font-weight: 500;
@@ -268,7 +374,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   cursor: pointer;
   transition: border-color 0.25s, color 0.25s;
 }
-.btn-ghost:hover { border-color: var(--text-muted); color: var(--text-primary); }
+.btn-ghost:hover { border-color: var(--on-surface-muted); color: var(--on-surface); }
 
 .btn-outline-amber {
   display: inline-flex;
@@ -292,9 +398,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 /* ═══ SECTION PRIMITIVES ═══ */
 .section { padding: var(--section-pad) 0; position: relative; }
-.section--dark { background: var(--bg-primary); }
-.section--elevated { background: var(--bg-elevated); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.section--dark { background: var(--surface-primary); }
+.section--elevated { background: var(--surface-elevated); border-top: 1px solid var(--border-neutral); border-bottom: 1px solid var(--border-neutral); }
 .section--warm { background: var(--bg-warm); color: var(--text-dark); }
+[data-theme="light"] .section--warm { background: var(--surface-elevated); }
 
 .section-tag {
   display: inline-flex;
@@ -335,7 +442,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 .section-sub {
   font-size: 1.0625rem;
-  color: var(--text-secondary);
+  color: var(--on-surface-secondary);
   max-width: 560px;
   line-height: 1.7;
 }
@@ -348,7 +455,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: var(--bg-deep);
+  background: var(--surface-base);
   padding-left: 24px;
   padding-right: 24px;
 }
@@ -359,8 +466,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .hero-bg img {
   width: 100%; height: 100%;
   object-fit: cover;
-  opacity: 0.12;
-  filter: saturate(0.2) brightness(0.8);
+  opacity: var(--hero-img-opacity);
+  filter: var(--hero-img-filter);
 }
 .hero-bg::after {
   content: '';
@@ -368,7 +475,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   inset: 0;
   background:
     radial-gradient(ellipse 60% 50% at 20% 50%, rgba(28, 200, 176, 0.04) 0%, transparent 70%),
-    linear-gradient(180deg, rgba(12,16,23,0.3) 0%, var(--bg-deep) 100%);
+    var(--hero-overlay);
 }
 
 /* Fibre falling lines */
@@ -426,7 +533,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.03em;
-  color: var(--text-primary);
+  color: var(--on-surface);
   margin-bottom: 28px;
 }
 .hero h1 em {
@@ -437,7 +544,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .hero-sub {
   font-size: 1.125rem;
   line-height: 1.75;
-  color: var(--text-secondary);
+  color: var(--on-surface-secondary);
   max-width: 540px;
   margin-bottom: 40px;
 }
@@ -453,19 +560,19 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   gap: 12px;
   margin-top: 56px;
   padding-top: 32px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-neutral);
 }
 .hero-trust-badge {
   display: flex;
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  background: rgba(28, 200, 176, 0.05);
-  border: 1px solid rgba(28, 200, 176, 0.12);
+  background: var(--amber-glow);
+  border: 1px solid var(--border-warm);
   border-radius: 6px;
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--on-surface-secondary);
   letter-spacing: 0.01em;
   white-space: nowrap;
 }
@@ -487,13 +594,13 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
+  background: var(--border-neutral);
+  border: 1px solid var(--border-neutral);
   border-radius: 12px;
   overflow: hidden;
 }
 .stat-item {
-  background: var(--bg-elevated);
+  background: var(--surface-elevated);
   padding: 32px 28px;
   text-align: center;
 }
@@ -501,13 +608,13 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   font-family: var(--font-display);
   font-size: 2.5rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--on-surface);
   font-variant-numeric: tabular-nums;
 }
 .stat-value span { color: var(--amber); }
 .stat-label {
   font-size: 0.8125rem;
-  color: var(--text-muted);
+  color: var(--on-surface-muted);
   margin-top: 4px;
   letter-spacing: 0.01em;
 }
@@ -527,8 +634,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   margin-top: 56px;
 }
 .service-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  background: var(--surface-card);
+  border: 1px solid var(--border-neutral);
   border-radius: 12px;
   padding: 32px 28px;
   transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
@@ -576,7 +683,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .service-card p {
   font-size: 0.875rem;
-  color: var(--text-secondary);
+  color: var(--on-surface-secondary);
   line-height: 1.7;
 }
 
@@ -600,16 +707,16 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   width: 100%; height: 100%;
   object-fit: cover;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s;
-  filter: saturate(0.5) brightness(0.45);
+  filter: var(--sector-img-filter);
 }
 .sector-card:hover img {
   transform: scale(1.06);
-  filter: saturate(0.7) brightness(0.55);
+  filter: var(--sector-img-filter-hover);
 }
 .sector-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(12, 16, 23, 0.95) 0%, rgba(12, 16, 23, 0.2) 50%, transparent 100%);
+  background: var(--sector-overlay-grad);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -618,12 +725,13 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .sector-overlay h3 {
   font-family: var(--font-display);
   font-size: 1.375rem;
+  color: #ecf0f4;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .sector-card:hover .sector-overlay h3 { transform: translateY(-8px); }
 .sector-overlay p {
   font-size: 0.8125rem;
-  color: var(--text-secondary);
+  color: #b8c3d0;
   line-height: 1.6;
   max-height: 0;
   opacity: 0;
@@ -654,8 +762,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 /* ═══ TESTIMONIAL ═══ */
 .testimonial-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  background: var(--surface-card);
+  border: 1px solid var(--border-neutral);
   border-radius: 16px;
   padding: 48px 40px;
   position: relative;
@@ -677,7 +785,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   font-style: normal;
   font-weight: 400;
   line-height: 1.7;
-  color: var(--text-primary);
+  color: var(--on-surface);
   margin-bottom: 24px;
 }
 .testimonial-author {
@@ -688,7 +796,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .testimonial-avatar {
   width: 44px; height: 44px;
   border-radius: 50%;
-  background: var(--bg-elevated);
+  background: var(--surface-elevated);
   border: 2px solid rgba(28, 200, 176, 0.2);
   display: flex;
   align-items: center;
@@ -704,7 +812,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .testimonial-role {
   font-size: 0.8125rem;
-  color: var(--text-muted);
+  color: var(--on-surface-muted);
 }
 
 /* ═══ PROCESS STEPS ═══ */
@@ -736,7 +844,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .process-step p {
   font-size: 0.875rem;
-  color: var(--text-secondary);
+  color: var(--on-surface-secondary);
   line-height: 1.7;
 }
 
@@ -774,8 +882,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   justify-content: center;
   height: 48px;
   padding: 8px 20px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border);
+  background: var(--client-logo-bg);
+  border: 1px solid var(--border-neutral);
   border-radius: 8px;
   transition: border-color 0.3s, background 0.3s;
   white-space: nowrap;
@@ -783,12 +891,12 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   font-weight: 600;
   font-size: 0.8125rem;
   letter-spacing: 0.04em;
-  color: var(--text-muted);
+  color: var(--on-surface-muted);
 }
 .client-logo:hover {
   border-color: var(--border-hover);
-  background: rgba(28, 200, 176, 0.03);
-  color: var(--text-secondary);
+  background: rgba(28, 200, 176, 0.06);
+  color: var(--on-surface-secondary);
 }
 
 /* ═══ TEAM CARDS ═══ */
@@ -800,8 +908,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   max-width: 840px;
 }
 .team-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  background: var(--surface-card);
+  border: 1px solid var(--border-neutral);
   border-radius: 12px;
   padding: 36px 32px;
   display: flex;
@@ -819,7 +927,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .team-avatar img {
   width: 100%; height: 100%;
   object-fit: cover;
-  filter: saturate(0.7);
+  filter: var(--team-img-filter);
   transition: filter 0.3s;
 }
 .team-card:hover .team-avatar img { filter: saturate(1); }
@@ -837,7 +945,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .team-card p {
   font-size: 0.875rem;
-  color: var(--text-secondary);
+  color: var(--on-surface-secondary);
   line-height: 1.7;
 }
 .team-email {
@@ -857,8 +965,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   margin-top: 48px;
 }
 .faq-item {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  background: var(--surface-card);
+  border: 1px solid var(--border-neutral);
   border-radius: 10px;
   overflow: hidden;
   transition: border-color 0.3s;
@@ -873,7 +981,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   font-family: var(--font-body);
   font-size: 0.9375rem;
   font-weight: 500;
-  color: var(--text-primary);
+  color: var(--on-surface);
   text-align: left;
   cursor: pointer;
   background: none;
@@ -881,7 +989,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .faq-q svg {
   width: 18px; height: 18px;
-  stroke: var(--text-muted);
+  stroke: var(--on-surface-muted);
   fill: none;
   stroke-width: 2;
   transition: transform 0.3s, stroke 0.3s;
@@ -896,16 +1004,16 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .faq-a-inner {
   padding: 0 24px 20px;
   font-size: 0.875rem;
-  color: var(--text-secondary);
+  color: var(--on-surface-secondary);
   line-height: 1.75;
 }
 
 /* ═══ CTA SECTION ═══ */
-.cta-section { background: var(--bg-deep); position: relative; overflow: hidden; }
+.cta-section { background: var(--surface-base); position: relative; overflow: hidden; }
 .cta-inner {
   position: relative;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  background: var(--surface-card);
+  border: 1px solid var(--border-neutral);
   border-radius: 20px;
   padding: 80px 64px;
   text-align: center;
@@ -933,7 +1041,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--text-secondary);
+  color: var(--on-surface-secondary);
   font-size: 0.875rem;
 }
 .cta-contact-item svg {
@@ -943,7 +1051,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   stroke-width: 1.5;
 }
 .cta-contact-item a {
-  color: var(--text-secondary);
+  color: var(--on-surface-secondary);
   transition: color 0.2s;
 }
 .cta-contact-item a:hover { color: var(--amber); }
@@ -963,12 +1071,12 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   align-items: center;
   gap: 8px;
   padding: 10px 18px;
-  background: rgba(28, 200, 176, 0.04);
-  border: 1px solid rgba(28, 200, 176, 0.1);
+  background: var(--amber-glow);
+  border: 1px solid var(--border-warm);
   border-radius: 8px;
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--on-surface-secondary);
   letter-spacing: 0.02em;
 }
 .trust-badge svg {
@@ -980,8 +1088,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 /* ═══ FOOTER ═══ */
 .footer {
-  background: var(--bg-primary);
-  border-top: 1px solid var(--border);
+  background: var(--surface-primary);
+  border-top: 1px solid var(--border-neutral);
   padding: 64px 0 48px;
 }
 .footer-grid {
@@ -996,11 +1104,11 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .footer-brand img {
   height: 100%;
   width: auto;
-  opacity: 0.5;
+  opacity: var(--logo-opacity);
 }
 .footer-desc {
   font-size: 0.875rem;
-  color: var(--text-muted);
+  color: var(--on-surface-muted);
   line-height: 1.7;
   max-width: 280px;
 }
@@ -1009,7 +1117,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   font-size: 0.6875rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--on-surface-muted);
   margin-bottom: 16px;
 }
 .footer-links {
@@ -1020,14 +1128,14 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .footer-links a {
   font-size: 0.875rem;
-  color: var(--text-secondary);
+  color: var(--on-surface-secondary);
   transition: color 0.2s;
 }
 .footer-links a:hover { color: var(--amber); }
 .footer-bottom {
   margin-top: 48px;
   padding-top: 24px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-neutral);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1036,9 +1144,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .footer-legal {
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: var(--on-surface-muted);
 }
-.footer-legal a { color: var(--text-secondary); transition: color 0.2s; }
+.footer-legal a { color: var(--on-surface-secondary); transition: color 0.2s; }
 .footer-legal a:hover { color: var(--amber); }
 
 @media (max-width: 768px) {
@@ -1058,13 +1166,13 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .image-break img {
   width: 100%; height: 100%;
   object-fit: cover;
-  filter: saturate(0.3) brightness(0.35);
+  filter: var(--image-break-filter);
 }
 .image-break::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, var(--bg-deep) 0%, transparent 30%, transparent 70%, var(--bg-deep) 100%);
+  background: var(--image-break-grad);
   z-index: 1;
 }
 
@@ -1077,15 +1185,15 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .form-label {
   font-size: 0.8125rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--on-surface-secondary);
 }
 .form-input,
 .form-textarea {
   padding: 12px 16px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-neutral);
   border-radius: 8px;
-  color: var(--text-primary);
+  color: var(--on-surface);
   font-family: var(--font-body);
   font-size: 0.9375rem;
   transition: border-color 0.2s;
@@ -1098,7 +1206,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 /* ═══ PAGE HERO (inner pages) ═══ */
 .page-hero {
   padding: 160px 0 80px;
-  background: var(--bg-deep);
+  background: var(--surface-base);
   position: relative;
   overflow: hidden;
 }
@@ -1125,7 +1233,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   align-items: flex-start;
   gap: 12px;
   font-size: 0.9375rem;
-  color: var(--text-secondary);
+  color: var(--on-surface-secondary);
 }
 .feature-check {
   flex-shrink: 0;
@@ -1177,8 +1285,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 /* ═══ CASE STUDY CARD ═══ */
 .case-study {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  background: var(--surface-card);
+  border: 1px solid var(--border-neutral);
   border-radius: 16px;
   overflow: hidden;
 }
@@ -1189,7 +1297,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .case-study-image img {
   width: 100%; height: 100%;
   object-fit: cover;
-  filter: saturate(0.6) brightness(0.6);
+  filter: var(--case-img-filter);
 }
 .case-study-body { padding: 40px; }
 .case-study-tag {
@@ -1207,7 +1315,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .case-study-body p {
   font-size: 0.9375rem;
-  color: var(--text-secondary);
+  color: var(--on-surface-secondary);
   line-height: 1.75;
   margin-bottom: 24px;
 }
@@ -1215,7 +1323,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   display: flex;
   gap: 32px;
   padding-top: 24px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-neutral);
 }
 .case-study-stat-value {
   font-family: var(--font-display);
@@ -1224,7 +1332,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .case-study-stat-label {
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: var(--on-surface-muted);
   margin-top: 2px;
 }
 
@@ -1240,12 +1348,12 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   align-items: center;
   gap: 10px;
   padding: 12px 20px;
-  background: rgba(28, 200, 176, 0.04);
-  border: 1px solid rgba(28, 200, 176, 0.1);
+  background: var(--amber-glow);
+  border: 1px solid var(--border-warm);
   border-radius: 10px;
   font-size: 0.8125rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--on-surface-secondary);
 }
 .accreditation svg {
   width: 20px; height: 20px;
